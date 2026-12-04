@@ -1,0 +1,24 @@
+backend:
+  name: github
+  repo: "[내 GitHub 아이디]/[내 저장소 이름]"
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: 소식
+    folder: content/posts
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 작성일, name: date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { label: 분류, name: category, widget: select, options: [공지, 이사 준비, 회사 소식] }
+      - { label: 요약, name: summary, widget: text }
+      - { label: 대표이미지, name: image, widget: image, required: false }
+      - { label: 임시저장, name: draft, widget: boolean, default: true, required: false, hint: "공개하려면 해제한 뒤 발행하세요." }
+      - { label: 본문, name: body, widget: markdown }

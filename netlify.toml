@@ -1,0 +1,8 @@
+[build]
+  command = "node build_site.js"
+  publish = "dist"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
