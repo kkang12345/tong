@@ -3,7 +3,7 @@ const path = require('node:path');
 const { Marked, Renderer } = require('./vendor/marked.cjs');
 
 // After deployment, set the public homepage URL here, with a trailing slash.
-const PUBLIC_URL = '';
+const PUBLIC_URL = 'https://stalwart-meerkat-682b99.netlify.app/';
 const root = __dirname;
 const output = path.join(root, 'dist');
 const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
