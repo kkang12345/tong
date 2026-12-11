@@ -220,6 +220,34 @@ function writeSitemap(stage, posts) {
   fs.writeFileSync(target, sitemap.replace(/<\/urlset\s*>/i, `${additions}\n</urlset>`));
 }
 
+function writeRss(stage, posts) {
+  if (!publicUrl || privateSite) return;
+  const items = posts.map(post => {
+    const url = escape(origin(post.route));
+    const date = new Date(post.day).toUTCString();
+    const body = escape(markdown(post.body, origin('')));
+    return `    <item>
+      <title>${escape(post.title)}</title>
+      <link>${url}</link>
+      <guid>${url}</guid>
+      <pubDate>${date}</pubDate>
+      <description>${body}</description>
+    </item>`;
+  }).join('\n');
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>통인익스프레스 소식</title>
+    <link>${escape(origin('news.html'))}</link>
+    <description>통인익스프레스의 소식과 이사 준비 안내</description>
+    <language>ko</language>
+${items}
+  </channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(stage, 'rss.xml'), rss);
+}
+
 function copyPublicDirectory(from, to, depth = 1) {
   for (const item of fs.readdirSync(from, { withFileTypes: true })) {
     if (item.name.startsWith('.')) continue;
@@ -267,6 +295,7 @@ function build() {
     fs.writeFileSync(path.join(stage, 'news.html'), newsPage(posts));
     for (const post of posts) fs.writeFileSync(path.join(stage, 'posts', post.file), detailPage(post));
     writeSitemap(stage, posts);
+    writeRss(stage, posts);
 
     if (fs.existsSync(output)) fs.renameSync(output, previous);
     try {
